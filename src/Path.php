@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Pharaonic\Diff;
 
 use InvalidArgumentException;
-use Pharaonic\Diff\Support\DotNotation;
+use Pharaonic\Diff\Paths\DotNotation;
 
 /**
  * The location of a value inside the compared data, as a list of keys and list indexes

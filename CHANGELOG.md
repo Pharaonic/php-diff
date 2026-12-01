@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here.
 
+## 8.0.1 - Unreleased
+
+### Fixed
+
+- Hunk grouping is written so PHPStan 2.3.7 analyses it without errors; hunks are unchanged.
+
+### Changed
+
+- Internal classes moved out of `Support\` into `Engine\` and `Paths\`, and the unused `Support\Missing` was removed. All of them are `@internal`, so the public API is unchanged.
+- The build runs staged checks (validate, style, analysis, tests on lowest and highest dependencies on Ubuntu and Windows, security, archive) behind one Quality gate, and requires PHPUnit 9.6.33 or later for development.
+
 ## 8.0.0 - 2026-10-16
 
 ### Added

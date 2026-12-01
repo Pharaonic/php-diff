@@ -24,6 +24,10 @@ function run(string $command, string $directory): array
  */
 function applyWith(string $tool, string $old, string $new, int $context): string
 {
+    if ($tool === 'patch' && PHP_OS_FAMILY === 'Windows') {
+        PHPUnit\Framework\Assert::markTestSkipped('GNU patch is not reliably available on Windows; git apply covers the same patches there.');
+    }
+
     $directory = sys_get_temp_dir() . '/php-diff-' . bin2hex(random_bytes(6));
     mkdir($directory);
 
@@ -32,7 +36,7 @@ function applyWith(string $tool, string $old, string $new, int $context): string
         file_put_contents("{$directory}/change.patch", Diff::text($old, $new, TextDiffOptions::create()->context($context))->toUnified('a/file', 'b/file'));
 
         // git apply only accepts patches without context lines with --unidiff-zero.
-        $git = $context === 0 ? 'git apply --unidiff-zero -p1 change.patch' : 'git apply -p1 change.patch';
+        $git = 'git -c core.autocrlf=false apply ' . ($context === 0 ? '--unidiff-zero ' : '') . '-p1 change.patch';
         [$code, $output] = run($tool === 'git' ? $git : 'patch -s -p1 -i change.patch', $directory);
 
         expect($code)->toBe(0, "{$tool} rejected the patch: {$output}");
@@ -107,7 +111,7 @@ it('counts the same added and removed lines as git', function (int $seed) {
         foreach (generatedTexts($seed, 40) as [$old, $new]) {
             file_put_contents("{$directory}/a", $old);
             file_put_contents("{$directory}/b", $new);
-            [, $output] = run('git diff --no-index --numstat a b', $directory);
+            [, $output] = run('git -c core.autocrlf=false diff --no-index --numstat a b', $directory);
             $stats = Diff::text($old, $new)->stats();
             $expected = $output === '' ? '0 0' : implode(' ', array_slice(preg_split('/\s+/', $output) ?: [], 0, 2));
 
