@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here.
 
+## 8.6.0 - Unreleased
+
+The `8.6.x` line targets PHP 8.6. Output is identical to `8.5.1`.
+
+### Changed
+
+- **Requires PHP `>=8.6 <8.7`.** Use the `8.5.x` line on PHP 8.5.
+- Development tooling moves to Pest 5, PHPUnit 13, PHPStan 2.2.15 and Pint 1.30.6, since Pest 4 cannot install on PHP 8.6.
+
 ## 8.5.1 - 2026-12-01
 
 ### Fixed
