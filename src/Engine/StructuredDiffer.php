@@ -13,12 +13,7 @@ use Pharaonic\Diff\Exceptions\MaximumDepthExceededException;
 use Pharaonic\Diff\Exceptions\UnsupportedValueException;
 use Pharaonic\Diff\ListStrategy;
 use Pharaonic\Diff\Path;
-use Pharaonic\Diff\Support\Arrays;
-use Pharaonic\Diff\Support\Canonical;
-use Pharaonic\Diff\Support\Objects;
-use Pharaonic\Diff\Support\PathFilter;
-use Pharaonic\Diff\Support\Snapshot;
-use Pharaonic\Diff\Support\Values;
+use Pharaonic\Diff\Paths\PathFilter;
 
 /**
  * Compares two structured values and collects their changes in traversal order
