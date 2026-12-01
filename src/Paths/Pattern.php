@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Diff\Support;
+namespace Pharaonic\Diff\Paths;
 
 /**
  * Matching of parsed dot-notation patterns, where null stands for the "*" wildcard
