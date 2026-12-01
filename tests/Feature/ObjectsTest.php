@@ -107,9 +107,10 @@ it('rejects unsupported values inside added objects', function () {
 
 it('treats dates at the same instant as equal whatever their time zone', function () {
     $utc = new DateTimeImmutable('2026-10-15 12:00:00.000000', new DateTimeZone('UTC'));
-    $cairo = new DateTime('2026-10-15 15:00:00.000000', new DateTimeZone('Africa/Cairo'));
+    // Tokyo has kept UTC+9 without daylight saving since 1951, so the result does not depend on the time zone database.
+    $tokyo = new DateTime('2026-10-15 21:00:00.000000', new DateTimeZone('Asia/Tokyo'));
 
-    expect(Diff::between(['at' => $utc], ['at' => $cairo])->hasChanges())->toBeFalse();
+    expect(Diff::between(['at' => $utc], ['at' => $tokyo])->hasChanges())->toBeFalse();
 });
 
 it('compares dates to the microsecond', function () {
