@@ -23,32 +23,44 @@ final class Hunks
      */
     public static function build(array $lines, int $context): array
     {
-        $ranges = [];
+        $hunks = [];
+        $first = null;
+        $last = 0;
 
         foreach ($lines as $index => $line) {
             if ($line->type() === ChangeType::UNCHANGED) {
                 continue;
             }
 
-            $last = count($ranges) - 1;
+            if ($first !== null && $index - $last - 1 <= 2 * $context) {
+                $last = $index;
 
-            if ($last >= 0 && $index - $ranges[$last][1] - 1 <= 2 * $context) {
-                $ranges[$last][1] = $index;
-            } else {
-                $ranges[] = [$index, $index];
+                continue;
             }
+
+            if ($first !== null) {
+                $hunks[] = self::around($lines, $first, $last, $context);
+            }
+
+            $first = $index;
+            $last = $index;
         }
 
-        $hunks = [];
-        $count = count($lines);
-
-        foreach ($ranges as [$first, $last]) {
-            $start = max(0, $first - $context);
-            $end = min($count - 1, $last + $context);
-            $hunks[] = self::hunk($lines, $start, $end);
+        if ($first !== null) {
+            $hunks[] = self::around($lines, $first, $last, $context);
         }
 
         return $hunks;
+    }
+
+    /**
+     * The hunk for the changed lines $first to $last with their context
+     *
+     * @param list<DiffLine> $lines
+     */
+    private static function around(array $lines, int $first, int $last, int $context): Hunk
+    {
+        return self::hunk($lines, max(0, $first - $context), min(count($lines) - 1, $last + $context));
     }
 
     /**
