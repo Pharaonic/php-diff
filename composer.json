@@ -3,6 +3,12 @@
   "description": "Semantic structured diffs and GitHub-style text diffs for PHP: added, removed, modified and moved values with paths, identity-aware lists, redaction, hunks, unified patches and HTML.",
   "type": "library",
   "license": "MIT",
+  "authors": [
+    {
+      "name": "Moamen Eltouny (Raggi)",
+      "email": "raggigroup@gmail.com"
+    }
+  ],
   "keywords": [
     "php",
     "diff",
@@ -14,12 +20,6 @@
     "myers",
     "change detection",
     "pharaonic"
-  ],
-  "authors": [
-    {
-      "name": "Moamen Eltouny (Raggi)",
-      "email": "raggigroup@gmail.com"
-    }
   ],
   "homepage": "https://github.com/Pharaonic/php-diff",
   "support": {
@@ -34,7 +34,8 @@
   "require-dev": {
     "laravel/pint": "^1.20",
     "pestphp/pest": "^4.0",
-    "phpstan/phpstan": "^2.1"
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^12.5.8"
   },
   "autoload": {
     "psr-4": {
