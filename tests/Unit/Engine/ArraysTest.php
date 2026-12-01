@@ -2,14 +2,7 @@
 
 declare(strict_types=1);
 
-use Pharaonic\Diff\Support\Arrays;
-use Pharaonic\Diff\Support\Missing;
-
-it('has one missing value that differs from null', function () {
-    expect(Missing::value())->toBe(Missing::value())
-        ->and(Missing::is(Missing::value()))->toBeTrue()
-        ->and(Missing::is(null))->toBeFalse();
-});
+use Pharaonic\Diff\Engine\Arrays;
 
 it('treats only arrays keyed 0 to n-1 in order as lists', function (array $value, bool $isList) {
     expect(Arrays::isList($value))->toBe($isList);

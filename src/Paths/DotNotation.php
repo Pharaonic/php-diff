@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Diff\Support;
+namespace Pharaonic\Diff\Paths;
 
 use InvalidArgumentException;
 

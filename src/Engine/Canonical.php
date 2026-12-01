@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Diff\Support;
+namespace Pharaonic\Diff\Engine;
 
 use Closure;
 use DateTimeInterface;
@@ -11,6 +11,8 @@ use Pharaonic\Diff\Exceptions\MaximumDepthExceededException;
 use Pharaonic\Diff\ListStrategy;
 use Pharaonic\Diff\Exceptions\UnsupportedValueException;
 use Pharaonic\Diff\Path;
+use Pharaonic\Diff\Paths\PathFilter;
+use Pharaonic\Diff\Paths\Pattern;
 
 /**
  * Encodes a value as a string that two values share exactly when no change would be reported
