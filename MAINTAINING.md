@@ -24,6 +24,8 @@ One branch per PHP minor, each requiring exactly that minor (`"php": ">=8.0 <8.1
 - Options are immutable. Redaction happens before a value is stored in a result, including inside aggregate and subtree values.
 - Text diffs keep the low-level `added`/`removed`/`unchanged` lines; modified-line pairing is a layer on top. Unified output must apply with `git apply` and `patch`.
 - Every exception implements `Exceptions\DiffException`. Everything marked `@internal` may change in any release.
+- The public classes stay directly under `Pharaonic\Diff` and the catch-all `DiffException` interface stays in `Exceptions\`. Both are deliberate: they are published on every line, and moving them to `ValueObjects\` or `Contracts\` would only add aliases.
+- Internal code lives with its responsibility: `Engine\` (structured and text diffing and their value handling), `Paths\` (dot notation and path patterns), `Text\`, `Algorithm\` and `Renderer\`.
 
 ## Package-specific constraints
 
