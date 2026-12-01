@@ -6,8 +6,8 @@ namespace Pharaonic\Diff;
 
 use Closure;
 use InvalidArgumentException;
-use Pharaonic\Diff\Support\Arrays;
-use Pharaonic\Diff\Support\DotNotation;
+use Pharaonic\Diff\Engine\Arrays;
+use Pharaonic\Diff\Paths\DotNotation;
 
 /**
  * Immutable options for Diff::between()
