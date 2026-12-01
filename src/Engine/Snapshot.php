@@ -2,13 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Diff\Support;
+namespace Pharaonic\Diff\Engine;
 
 use Pharaonic\Diff\Change;
 use Pharaonic\Diff\DiffOptions;
 use Pharaonic\Diff\Exceptions\MaximumDepthExceededException;
 use Pharaonic\Diff\Exceptions\UnsupportedValueException;
 use Pharaonic\Diff\Path;
+use Pharaonic\Diff\Paths\PathFilter;
+use Pharaonic\Diff\Paths\Pattern;
 
 /**
  * Prepares a value before a change stores it: values at redacted paths are replaced with
